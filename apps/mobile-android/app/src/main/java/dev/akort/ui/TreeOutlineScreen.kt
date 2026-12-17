@@ -44,7 +44,10 @@ import dev.akort.theme.AkortDimens
 @Composable
 fun TreeOutlineScreen(
     state: AkortUiState,
-    onOpenThread: () -> Unit
+    onOpenThread: () -> Unit,
+    onOpenThreadOf: (String) -> Unit = {},
+    onStopAgent: (String) -> Unit = {},
+    onSteerAgent: (String) -> Unit = {}
 ) {
     var selectedNodeId by rememberSaveable { mutableStateOf<String?>(null) }
     var breadcrumbAnchorId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -170,7 +173,7 @@ fun TreeOutlineScreen(
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         Button(
-                            onClick = {},
+                            onClick = { onStopAgent(selectedNode.id) },
                             modifier = Modifier.weight(1f).heightIn(min = AkortDimens.MinTarget),
                             colors = ButtonDefaults.buttonColors(containerColor = AkortColors.Tray, contentColor = AkortColors.Danger),
                             shape = RoundedCornerShape(12.dp)
@@ -178,7 +181,7 @@ fun TreeOutlineScreen(
                             Text(stringResource(R.string.composer_stop))
                         }
                         Button(
-                            onClick = {},
+                            onClick = { onSteerAgent(selectedNode.id) },
                             modifier = Modifier.weight(1f).heightIn(min = AkortDimens.MinTarget),
                             colors = ButtonDefaults.buttonColors(containerColor = AkortColors.Tray, contentColor = AkortColors.Ink),
                             shape = RoundedCornerShape(12.dp)
@@ -186,7 +189,9 @@ fun TreeOutlineScreen(
                             Text(stringResource(R.string.composer_steer))
                         }
                         Button(
-                            onClick = onOpenThread,
+                            onClick = {
+                                if (selectedNode.threadId.isNotBlank()) onOpenThreadOf(selectedNode.threadId) else onOpenThread()
+                            },
                             modifier = Modifier.weight(1f).heightIn(min = AkortDimens.MinTarget).testTag("tree.sheet.thread"),
                             colors = ButtonDefaults.buttonColors(containerColor = AkortColors.Primary, contentColor = AkortColors.OnPrimary),
                             shape = RoundedCornerShape(12.dp)

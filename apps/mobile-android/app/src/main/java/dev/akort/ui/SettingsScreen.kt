@@ -46,7 +46,9 @@ import dev.akort.theme.AkortDimens
 @Composable
 fun SettingsScreen(
     state: AkortUiState,
-    onOpenAccounts: () -> Unit
+    onOpenAccounts: () -> Unit,
+    onPairMachine: (String) -> Unit = {},
+    onRevokeMachine: (String) -> Unit = {}
 ) {
     var showPairingDialog by rememberSaveable { mutableStateOf(false) }
     var pairingCode by rememberSaveable { mutableStateOf("") }
@@ -124,7 +126,7 @@ fun SettingsScreen(
                     Text("${machine.loadSummary} · ${machine.activeRoots} roots · last ok ${machine.lastContact}", style = MaterialTheme.typography.labelMedium, color = AkortColors.Muted)
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Text("Stale after ${machine.staleInterval}", style = MaterialTheme.typography.labelMedium, color = AkortColors.Tertiary)
-                        TextButton(onClick = {}) {
+                        TextButton(onClick = { onRevokeMachine(machine.id) }) {
                             Text(stringResource(R.string.settings_revoke_device), color = AkortColors.Danger)
                         }
                     }
@@ -195,7 +197,11 @@ fun SettingsScreen(
             },
             confirmButton = {
                 Button(
-                    onClick = { showPairingDialog = false },
+                    onClick = {
+                        onPairMachine(pairingCode)
+                        pairingCode = ""
+                        showPairingDialog = false
+                    },
                     colors = ButtonDefaults.buttonColors(containerColor = AkortColors.Primary, contentColor = AkortColors.OnPrimary)
                 ) {
                     Text(stringResource(R.string.settings_pair_confirm))

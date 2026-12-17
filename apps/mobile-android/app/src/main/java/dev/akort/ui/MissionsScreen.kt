@@ -54,7 +54,8 @@ fun MissionsScreen(
     onOpenMission: (MissionRow) -> Unit,
     onOpenNeedsYou: () -> Unit,
     onResumeAll: () -> Unit,
-    onDismissRecovery: () -> Unit
+    onDismissRecovery: () -> Unit,
+    onNewMission: () -> Unit = {}
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
     val filtered = state.missions.filter {
@@ -168,7 +169,7 @@ fun MissionsScreen(
 
         // 152x56 r16 primary Extended FAB (sole filled primary CTA on screen 301)
         ExtendedFloatingActionButton(
-            onClick = {},
+            onClick = onNewMission,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(AkortDimens.SideGutter)

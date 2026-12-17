@@ -58,7 +58,9 @@ fun ThreadScreen(
     onDraftChange: (String) -> Unit,
     onQueueMessage: (String) -> Unit,
     onResumeAll: () -> Unit,
-    onDismissRecovery: () -> Unit
+    onDismissRecovery: () -> Unit,
+    onSteerMessage: (String) -> Unit = {},
+    onStopAgent: () -> Unit = {}
 ) {
     var activeFilter by rememberSaveable { mutableStateOf(ThreadFilter.Latest) }
     val draft = state.draftsByThread[mission.rootThreadId].orEmpty()
@@ -206,7 +208,7 @@ fun ThreadScreen(
 
             if (!state.isEnvironmentDisconnected) {
                 Button(
-                    onClick = {},
+                    onClick = { if (draft.isNotBlank()) onSteerMessage(draft) },
                     modifier = Modifier.heightIn(min = AkortDimens.MinTarget),
                     colors = ButtonDefaults.buttonColors(containerColor = AkortColors.Tray, contentColor = AkortColors.Ink),
                     shape = RoundedCornerShape(12.dp)
@@ -214,7 +216,7 @@ fun ThreadScreen(
                     Text(stringResource(R.string.composer_steer))
                 }
                 Button(
-                    onClick = {},
+                    onClick = onStopAgent,
                     modifier = Modifier.heightIn(min = AkortDimens.MinTarget),
                     colors = ButtonDefaults.buttonColors(containerColor = AkortColors.Tray, contentColor = AkortColors.Danger),
                     shape = RoundedCornerShape(12.dp)
